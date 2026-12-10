@@ -70,6 +70,9 @@ def main() -> None:
     if written != LINE:
         raise ValueError("entry.txt on disk does not match the gated line")
     gate_check(written)
+    # Echo the line to stdout so a run log shows exactly what was
+    # judged, without ever touching the file again.
+    print(written)
 
 
 if __name__ == "__main__":
